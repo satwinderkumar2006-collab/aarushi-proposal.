@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aarushi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 100px;
+}
+
+h1, p {
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes { background-color: #ff4d6d; color: white; }
+.no { background-color: white; color: #ff4d6d; }
+
+button:hover {
+  transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+  <h1>Hi Aarushi ❤️</h1>
+  <p>How are you?</p>
+
+  <p>I really want to ask you something…<br>Will you allow me?</p>
+
+  <button class="yes" onclick="step2()">Yes 💕</button>
+  <button class="no" onclick="noFirst()">No 😅</button>
+</div>
+
+<script>
+function step2() {
+  document.getElementById("content").innerHTML = `
+    <h1>Hey Aarushi ❤️</h1>
+    <p>
+      I’ve been wanting to tell you this for a while…<br><br>
+      I genuinely enjoy talking to you and being around you.<br>
+      You make things feel lighter, happier, and special in a way I can’t explain.<br><br>
+      Somewhere along the way, I started developing feelings for you… 💖<br><br>
+      I really like you.
+    </p>
+
+    <p>Would you like to be something more than just friends?</p>
+
+    <button class="yes" onclick="finalYes()">Yes 💕</button>
+    <button class="no" onclick="finalNo()">No 💔</button>
+  `;
+}
+
+function noFirst() {
+  document.getElementById("content").innerHTML = `
+    <h1>Please 🥺</h1>
+    <p>At least hear me out once… it really means a lot to me 💌</p>
+    <button class="yes" onclick="step2()">Okay ❤️</button>
+  `;
+}
+
+function finalYes() {
+  document.getElementById("content").innerHTML = `
+    <h1>❤️ Thank You Aarushi ❤️</h1>
+    <p>
+      You just made me the happiest person alive! 💖<br><br>
+      I promise to always respect you, care for you,<br>
+      and make you smile as much as I can 😊
+    </p>
+  `;
+}
+
+function finalNo() {
+  document.getElementById("content").innerHTML = `
+    <h1>It's okay 💔</h1>
+    <p>
+      I respect your feelings, always.<br><br>
+      No matter what, you’ll always be someone special to me.<br>
+      Thank you for being honest 💌
+    </p>
+  `;
+}
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
